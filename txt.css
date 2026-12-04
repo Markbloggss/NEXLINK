@@ -1,0 +1,199 @@
+/* ---------- Header (PC and iPad) ---------- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background-color: #163a2c;
+    border-bottom: 1px solid rgba(248, 231, 201, 0.2);
+}
+
+.logo {
+    color: #f8e7c9;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav a {
+    color: #f8e7c9;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.nav a:hover {
+    border-bottom-color: #f8e7c9;
+}
+
+.nav .header-btn {
+    background-color: #f8e7c9;
+    color: #163a2c;
+    font-weight: 600;
+    padding: 0.7rem 1.4rem;
+    border-radius: 8px;
+    border-bottom: none;
+    white-space: nowrap;
+}
+
+.nav .header-btn:hover {
+    opacity: 0.9;
+}
+
+/* Hamburger and overlay hidden on PC and iPad */
+.menu-toggle,
+.nav-overlay {
+    display: none;
+}
+
+/* ---------- iPad: tighten spacing so everything fits ---------- */
+@media (min-width: 701px) and (max-width: 1024px) {
+    .site-header { padding: 1rem 1.25rem; }
+    .nav { gap: 1.25rem; }
+    .nav a { font-size: 0.85rem; }
+    .nav .header-btn { padding: 0.6rem 1rem; }
+}
+
+/* ---------- Phone: side menu ---------- */
+@media (max-width: 700px) {
+    .site-header { padding: 0.9rem 1.25rem; }
+
+    .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 28px;
+        height: 20px;
+        padding: 0;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 120;
+    }
+
+    .menu-toggle span {
+        display: block;
+        height: 3px;
+        width: 100%;
+        background-color: #f8e7c9;
+        border-radius: 2px;
+        transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* Hamburger turns into an X */
+    .menu-toggle.active span:nth-child(1) { transform: translateY(8.5px) rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { transform: translateY(-8.5px) rotate(-45deg); }
+
+    .nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        height: 100dvh;
+        width: min(75vw, 300px);
+        box-sizing: border-box;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 5.5rem 2rem 2rem;
+        background-color: #163a2c;
+        border-left: 1px solid rgba(248, 231, 201, 0.2);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        z-index: 110;
+    }
+
+    .nav.open { transform: translateX(0); }
+
+    .nav a { font-size: 1.1rem; }
+
+    .nav .header-btn {
+        margin-top: 1rem;
+        text-align: center;
+    }
+
+    .nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+        z-index: 105;
+    }
+
+    .nav-overlay.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+:root {
+    --green-deep: #102c21;
+    --cream: #f8e7c9;
+    --head: "Bricolage Grotesque", Georgia, sans-serif;
+    --body: "Instrument Sans", Arial, sans-serif;
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+
+.site-footer {
+    font-family: var(--body);
+    background: var(--green-deep);
+    color: var(--cream);
+    padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1.2fr;
+    gap: 3rem;
+}
+
+.footer-logo {
+    font-family: var(--head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cream);
+    text-decoration: none;
+}
+
+.site-footer p { margin: 0.75rem 0 0; opacity: 0.85; max-width: 32ch; }
+.site-footer h3 { font-family: var(--head); font-size: 1.1rem; margin: 0 0 0.9rem; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.5rem; }
+.site-footer a { color: var(--cream); text-decoration: none; opacity: 0.9; }
+.site-footer a:hover { text-decoration: underline; opacity: 1; }
+
+.footer-bottom {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(248, 231, 201, 0.2);
+    font-size: 0.95rem;
+    opacity: 0.75;
+}
+
+/* Phone: stack the columns */
+@media (max-width: 700px) {
+    .wrap { padding: 0 1.25rem; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+}

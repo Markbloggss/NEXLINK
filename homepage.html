@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nexlink is an IT consultancy for growing companies. We plan, build and look after the systems your team relies on every day.">
+    <title>NEXLINK | IT consultancy for growing companies</title>
+
+    <link rel="stylesheet" href="txt.css">
+    <link rel="icon" type="image/x-icon" href="flogo.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #163a2c;
+            --green-deep: #102c21;
+            --cream: #f8e7c9;
+            --sage: #7a9a80;
+            --head: "Bricolage Grotesque", Georgia, sans-serif;
+            --body: "Instrument Sans", Arial, sans-serif;
+        }
+
+        body { background-color: var(--green); margin: 0; }
+
+        .page, .site-footer { font-family: var(--body); color: var(--cream); font-size: 1.1rem; line-height: 1.65; }
+        .page h1, .page h2, .page h3, .site-footer h3 { font-family: var(--head); font-weight: 700; line-height: 1.1; margin: 0; }
+        .page p { margin: 0; }
+        .wrap { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+        .section { padding: 5.5rem 0; }
+        .section h2.title { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        .section .lead { max-width: 52ch; opacity: 0.88; margin-bottom: 3rem; }
+
+        .on-cream { background: var(--cream); color: var(--green); }
+        .on-deep { background: var(--green-deep); }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            font-family: var(--body);
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            transition: opacity 0.2s;
+        }
+        .btn:hover { opacity: 0.88; }
+        .btn-light { background: var(--cream); color: var(--green); }
+        .btn-dark { background: var(--green); color: var(--cream); }
+        .btn-outline { border-color: var(--cream); color: var(--cream); }
+        .page a:focus-visible, .site-footer a:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+
+        /* Hero */
+        .hero { padding: 9rem 0 5rem; }
+        .hero .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+        .hero h1 { font-size: clamp(2.6rem, 6vw, 4.8rem); max-width: 12ch; margin-bottom: 1.75rem; }
+        .hero p { max-width: 40ch; font-size: 1.25rem; opacity: 0.9; margin-bottom: 2.25rem; }
+        .hero .actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .hero svg { width: 100%; max-width: 440px; height: auto; justify-self: center; }
+
+        /* Services */
+        .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .service { border: 2px solid var(--green); border-radius: 14px; padding: 1.75rem; }
+        .service svg { width: 38px; height: 38px; margin-bottom: 1.1rem; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .service h3 { font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .service p { font-size: 1rem; opacity: 0.85; }
+        .more-link { display: inline-block; margin-top: 2.5rem; font-weight: 600; color: var(--green); text-decoration: underline; text-underline-offset: 4px; }
+
+        /* Process (a real sequence, so numbered) */
+        .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; list-style: none; margin: 0; padding: 0; counter-reset: step; }
+        .steps li { counter-increment: step; border-top: 3px solid var(--sage); padding-top: 1.25rem; }
+        .steps li::before { content: counter(step); display: block; font-family: var(--head); font-size: 2.2rem; font-weight: 700; color: var(--sage); margin-bottom: 0.4rem; }
+        .steps h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+        .steps p { font-size: 1rem; opacity: 0.88; }
+
+        /* Products */
+        .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+        .product { background: var(--green); color: var(--cream); border-radius: 16px; padding: 2.25rem; display: flex; flex-direction: column; align-items: flex-start; }
+        .product .tag { font-weight: 600; color: var(--sage); margin-bottom: 0.75rem; }
+        .product h3 { font-size: 1.8rem; margin-bottom: 0.75rem; }
+        .product p { opacity: 0.88; margin-bottom: 1.75rem; flex: 1; }
+
+        /* Why */
+        .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+        .why h3 { font-size: 1.4rem; margin-bottom: 0.6rem; padding-left: 1rem; border-left: 4px solid var(--sage); }
+        .why p { opacity: 0.88; }
+
+        /* CTA */
+        .cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+        .cta h2 { font-size: clamp(1.9rem, 4vw, 3rem); max-width: 18ch; }
+
+        /* Footer */
+        .site-footer { background: var(--green-deep); padding: 4rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 3rem; }
+        .footer-logo { font-family: var(--head); font-size: 1.6rem; font-weight: 700; letter-spacing: 0.1em; color: var(--cream); text-decoration: none; }
+        .site-footer p { margin: 0.75rem 0 0; opacity: 0.85; max-width: 32ch; }
+        .site-footer h3 { font-size: 1.1rem; margin: 0 0 0.9rem; }
+        .site-footer ul { list-style: none; margin: 0; padding: 0; }
+        .site-footer li { margin-bottom: 0.5rem; }
+        .site-footer a { color: var(--cream); text-decoration: none; opacity: 0.9; }
+        .site-footer a:hover { text-decoration: underline; opacity: 1; }
+        .footer-bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgba(248, 231, 201, 0.2); font-size: 0.95rem; opacity: 0.75; }
+
+        /* iPad */
+        @media (max-width: 1024px) {
+            .service-grid { grid-template-columns: repeat(2, 1fr); }
+            .steps { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { gap: 1.75rem; }
+        }
+
+        /* Phone */
+        @media (max-width: 700px) {
+            .wrap { padding: 0 1.25rem; }
+            .section { padding: 3.5rem 0; }
+            .hero { padding: 7rem 0 3rem; }
+            .hero .wrap { grid-template-columns: 1fr; }
+            .hero svg { display: none; }
+            .hero .btn { width: 100%; text-align: center; box-sizing: border-box; }
+            .service-grid, .steps, .product-grid, .why-grid, .footer-grid { grid-template-columns: 1fr; }
+            .why-grid { gap: 2rem; }
+            .footer-grid { gap: 2rem; }
+            .cta .wrap { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <a href="home.html" class="logo">NEXLINK</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="siteNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="nav" id="siteNav">
+            <a href="about.html">ABOUT</a>
+            <a href="services.html">SERVICES</a>
+            <a href="ourproducts.html">OUR PRODUCTS</a>
+            <a href="contact.html">CONTACT</a>
+            <a href="contact.html" class="header-btn">BOOK US</a>
+        </nav>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay"></div>
+
+    <main class="page">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="wrap">
+                <div>
+                    <h1>IT that keeps your business connected.</h1>
+                    <p>Nexlink is an IT consultancy for growing companies. We plan, build and look after the systems your team relies on every day.</p>
+                    <div class="actions">
+                        <a href="contact.html" class="btn btn-light">Contact us</a>
+                        <a href="services.html" class="btn btn-outline">See our services</a>
+                    </div>
+                </div>
+
+                <svg viewBox="0 0 480 480" role="img" aria-label="Network of connected nodes">
+                    <g stroke="#f8e7c9" stroke-width="5" stroke-linecap="round" fill="none">
+                        <path d="M90 100 L250 60"/>
+                        <path d="M90 100 L160 240"/>
+                        <path d="M250 60 L160 240"/>
+                        <path d="M400 130 L330 280"/>
+                        <path d="M160 240 L80 390"/>
+                        <path d="M330 280 L260 420"/>
+                        <path d="M260 420 L410 400"/>
+                        <path d="M330 280 L410 400"/>
+                    </g>
+                    <g stroke="#7A9A80" stroke-width="5" stroke-linecap="round" fill="none">
+                        <path d="M250 60 L400 130"/>
+                        <path d="M160 240 L330 280"/>
+                        <path d="M80 390 L260 420"/>
+                    </g>
+                    <g fill="#163a2c" stroke="#f8e7c9" stroke-width="5">
+                        <circle cx="90" cy="100" r="17"/>
+                        <circle cx="400" cy="130" r="17"/>
+                        <circle cx="330" cy="280" r="20"/>
+                        <circle cx="260" cy="420" r="17"/>
+                    </g>
+                    <g fill="#f8e7c9">
+                        <circle cx="250" cy="60" r="15"/>
+                        <circle cx="160" cy="240" r="24"/>
+                        <circle cx="80" cy="390" r="15"/>
+                        <circle cx="410" cy="400" r="15"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="section on-cream">
+            <div class="wrap">
+                <h2 class="title">What we do</h2>
+                <p class="lead">From the first plan to the daily support, we cover the technology your business depends on.</p>
+
+                <div class="service-grid">
+                    <article class="service">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16V9M12 16V4M18 16v-5"/></svg>
+                        <h3>IT strategy consulting</h3>
+                        <p>A clear technology plan that matches your budget and your growth.</p>
+                    </article>
+                    <article class="service">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+                        <h3>Custom software development</h3>
+                        <p>Software built around how your team actually works.</p>
+                    </article>
+                    <article class="service">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+                        <h3>Web and mobile apps</h3>
+                        <p>Websites and apps that are fast, reliable and easy to use.</p>
+                    </article>
+                    <article class="service">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 22h8"/></svg>
+                        <h3>UI/UX design</h3>
+                        <p>Interfaces your customers understand the first time they use them.</p>
+                    </article>
+                    <article class="service">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+                        <h3>Cybersecurity and compliance</h3>
+                        <p>Protection for your data, and help meeting the rules that apply to you.</p>
+                    </article>
+                    <article class="service">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>
+                        <h3>Maintenance and support</h3>
+                        <p>Monitoring, updates and a team to call when something breaks.</p>
+                    </article>
+                </div>
+
+                <a href="services.html" class="more-link">View all services</a>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="section">
+            <div class="wrap">
+                <h2 class="title">How we work</h2>
+                <p class="lead">A simple process, so you always know what happens next.</p>
+
+                <ol class="steps">
+                    <li>
+                        <h3>Discover</h3>
+                        <p>We learn how your business runs and where technology is holding it back.</p>
+                    </li>
+                    <li>
+                        <h3>Plan</h3>
+                        <p>We agree on scope, timeline and cost before any work begins.</p>
+                    </li>
+                    <li>
+                        <h3>Build</h3>
+                        <p>We deliver in stages and keep you updated along the way.</p>
+                    </li>
+                    <li>
+                        <h3>Support</h3>
+                        <p>We stay involved after launch to keep everything running well.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Products -->
+        <section class="section on-cream">
+            <div class="wrap">
+                <h2 class="title">Our products</h2>
+                <p class="lead">Software we have built that businesses can use today.</p>
+
+                <div class="product-grid">
+                    <!-- EDIT: change names, descriptions and links to your real products -->
+                    <article class="product">
+                        <p class="tag">Inventory management</p>
+                        <h3>Stock Pilot</h3>
+                        <p>A management app for companies that handle large volumes of products and stock.</p>
+                        <a href="ourproducts.html" class="btn btn-light">Learn more</a>
+                    </article>
+                    <article class="product">
+                        <p class="tag">Property marketplace</p>
+                        <h3>Plotline</h3>
+                        <p>A web marketplace for listing, searching and managing property and land.</p>
+                        <a href="ourproducts.html" class="btn btn-light">Learn more</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Nexlink -->
+        <section class="section on-deep">
+            <div class="wrap">
+                <h2 class="title">Why Nexlink</h2>
+                <p class="lead">What you can expect when you work with us.</p>
+
+                <div class="why-grid">
+                    <div class="why">
+                        <h3>Plain-language advice</h3>
+                        <p>We explain your options clearly, so you can decide with confidence.</p>
+                    </div>
+                    <div class="why">
+                        <h3>One team throughout</h3>
+                        <p>The people who plan your project are the people who build and support it.</p>
+                    </div>
+                    <div class="why">
+                        <h3>Built for the long term</h3>
+                        <p>We design systems that grow with your company and are properly documented.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="section on-cream cta">
+            <div class="wrap">
+                <h2>Ready to connect your business?</h2>
+                <a href="contact.html" class="btn btn-dark">Contact us</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div>
+                    <a href="home.html" class="footer-logo">NEXLINK</a>
+                    <p>IT that keeps your business connected.</p>
+                </div>
+
+                <div>
+                    <h3>Pages</h3>
+                    <ul>
+                        <li><a href="home.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="ourproducts.html">Our products</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Get in touch</h3>
+                    <!-- EDIT: replace with your real details -->
+                    <ul>
+                        <li><a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a></li>
+                        <li><a href="tel:+000000000000">+000 000 000 000</a></li>
+                        <li>Your city, Your country</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">&copy; 2026 Nexlink. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        const toggle = document.getElementById('menuToggle');
+        const nav = document.getElementById('siteNav');
+        const overlay = document.getElementById('navOverlay');
+
+        function setMenu(open) {
+            nav.classList.toggle('open', open);
+            overlay.classList.toggle('show', open);
+            toggle.classList.toggle('active', open);
+            toggle.setAttribute('aria-expanded', open);
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            document.body.style.overflow = open ? 'hidden' : '';
+        }
+
+        toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+        overlay.addEventListener('click', () => setMenu(false));
+        nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 700) setMenu(false); });
+    </script>
+
+</body>
+</html>
